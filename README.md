@@ -1,51 +1,36 @@
-# MediHome - Hospital Management System
+# MediHome Hospital Management System
 
-A full-stack Hospital Management System developed using Java, JSP, Servlets, JDBC, MySQL, Bootstrap, HTML, CSS, and Tomcat.
+MediHome is a Java/JSP web application using Jakarta Servlets, MySQL, and Apache Tomcat.
+
+## Requirements
+
+- JDK 17 (install a JDK, not just a JRE)
+- Apache Maven 3.9 or newer
+- Apache Tomcat 10.1
+- MySQL Server 8.x
+
+After installing Java, open a new terminal and confirm `java -version` and `javac -version` work. Confirm Maven with `mvn -version`. If a command is not found, add that tool's `bin` folder to the Windows `PATH`, then reopen the terminal.
+
+## Configure MySQL
+
+1. Start the MySQL server.
+2. In MySQL Workbench or the MySQL command line, run [`database/schema.sql`](database/schema.sql).
+3. Open `src/main/java/com/db/DBConnect.java` locally and set its JDBC URL, username, and password for your MySQL installation. The JDBC URL should use the `medihome` database created by the schema. Keep real credentials out of Git; do not commit them.
+
+## Build and run on Windows
+
+From this project directory, run:
+
+```powershell
+mvn clean package
+```
+
+Copy `target\medihome.war` into Tomcat's `webapps` folder, then start Tomcat with `bin\startup.bat`. Open `http://localhost:8080/medihome/` in a browser. Stop Tomcat with `bin\shutdown.bat`.
+
+If Maven reports compilation errors, check that `mvn -version` shows JDK 17 and that dependencies can be downloaded. If the site loads but reports a database error, check that MySQL is running and the settings in `DBConnect.java` match your local MySQL account.
 
 ## Features
 
-### Admin Module
-
-* Admin Login
-* Add Doctor
-* View Doctors
-* Edit Doctor
-* View Users
-* View Appointments
-* Dashboard Statistics
-
-### Doctor Module
-
-* Doctor Login
-* View Assigned Patients
-* Patient Appointment Status
-
-### User Module
-
-* User Registration
-* User Login
-* Book Appointment
-* View Appointment History
-
-## Technologies Used
-
-* Java
-* JSP
-* Servlet
-* JDBC
-* MySQL
-* Bootstrap
-* HTML/CSS
-* Apache Tomcat
-
-## Database
-
-MySQL Database used for storing:
-
-* Users
-* Doctors
-* Appointments
-
-## Author
-
-Developed as a Full Stack Java Project for learning and portfolio purposes.
+- Admin: doctor management, user and appointment lists, dashboard statistics
+- Doctor: login and assigned patient appointments
+- User: registration, login, appointment booking, and appointment history

@@ -108,7 +108,7 @@ public class UserDAO {
 
 		try {
 
-			String sql = "select * from user_dtls where email=?";
+			String sql = "select * from user where email=?";
 
 			PreparedStatement ps = conn.prepareStatement(sql);
 
