@@ -1,15 +1,14 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-success">
 	<div class="container-fluid">
-		<a class="navbar-brand" href="index.jsp"><i
-			class="fa-solid fa-house-medical"></i>MEDI HOME</a>
+		<a class="navbar-brand" href="index.jsp"><i class="fa-solid fa-house-medical"></i>MediHome <span class="badge rounded-pill text-bg-light ms-2">Admin</span></a>
 		<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-			data-bs-target="#navbarSupportedContent"
-			aria-controls="navbarSupportedContent" aria-expanded="false"
+			data-bs-target="#adminNavigation"
+			aria-controls="adminNavigation" aria-expanded="false"
 			aria-label="Toggle navigation">
 			<span class="navbar-toggler-icon"></span>
 		</button>
-		<div class="collapse navbar-collapse" id="navbarSupportedContent">
-			<ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+		<div class="collapse navbar-collapse" id="adminNavigation">
+			<ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
 
 				<li class="nav-item"><a class="nav-link active"
 					href="index.jsp"> Dashboard </a></li>
@@ -19,10 +18,12 @@
 
 				<li class="nav-item"><a class="nav-link active"
 					href="view_doctor.jsp"> View Doctors </a></li>
+				<li class="nav-item"><a class="nav-link" href="view_users.jsp">Users</a></li>
+				<li class="nav-item"><a class="nav-link" href="view_appointments.jsp">Appointments</a></li>
 
 			</ul>
 
-			<div class="dropdown">
+			<div class="dropdown ms-lg-3">
 				<button class="btn btn-light dropdown-toggle" type="button"
 					data-bs-toggle="dropdown" aria-expanded="false">Admin</button>
 				<ul class="dropdown-menu">

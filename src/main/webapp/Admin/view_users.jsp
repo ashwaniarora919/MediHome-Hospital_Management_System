@@ -14,20 +14,19 @@ if(session.getAttribute("adminObj")==null){
 <html>
 <head>
 <meta charset="UTF-8">
-<title>View Users</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patients | MediHome</title>
 <%@include file="../Component/allcss.jsp"%>
 </head>
 <body>
 
 <%@include file="navbar.jsp"%>
 
-<div class="container p-4">
+<main class="container py-4 py-md-5">
 
-	<h3 class="text-center text-success mb-4">
-		All Users
-	</h3>
+	<div class="page-heading"><span class="auth-kicker">Administration</span><h1 class="mt-2 mb-1">Patients</h1><p class="mb-0">Registered MediHome patient accounts.</p></div>
 
-	<table class="table table-bordered table-striped">
+	<div class="table-wrap"><table class="table table-striped">
 
 		<thead class="table-success">
 
@@ -61,9 +60,9 @@ if(session.getAttribute("adminObj")==null){
 
 		</tbody>
 
-	</table>
+	</table></div>
 
-</div>
+</main>
 
 </body>
 </html>

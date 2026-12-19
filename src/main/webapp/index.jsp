@@ -5,24 +5,26 @@
 <!DOCTYPE html>
 <html>
 <head>
-<link
-	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-	rel="stylesheet"
-	integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-	crossorigin="anonymous">
-<style type="text/css">
-.card-body {
-	box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.3);
-}
-</style>
 <meta charset="UTF-8">
-<title>Index Page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediHome | Care made easier</title>
 <%@include file="Component/allcss.jsp"%>
 </head>
 <body>
 	<%@include file="Component/navbar.jsp"%>
+	<main>
+		<section class="home-intro container py-4 py-md-5">
+			<div class="home-intro-copy">
+				<span class="auth-kicker">Your health, our priority</span>
+				<h1 class="display-5 fw-bold mt-2">Care that feels closer.</h1>
+				<p class="lead text-muted">Find the right doctor and request an appointment with a few simple steps.</p>
+				<a href="user_login.jsp" class="btn btn-success me-2">Book an appointment</a>
+				<a href="doctor_login.jsp" class="btn btn-outline-success">Doctor sign in</a>
+			</div>
+			<div class="home-intro-art" aria-hidden="true"><i class="fa-solid fa-heart-pulse"></i><span>Care, made simpler</span></div>
+		</section>
 
-	<div id="carouselExampleIndicators" class="carousel slide"
+	<div id="carouselExampleIndicators" class="carousel slide home-carousel"
 		data-bs-ride="carousel">
 		<div class="carousel-indicators">
 			<button type="button" data-bs-target="#carouselExampleIndicators"
@@ -35,15 +37,15 @@
 		</div>
 		<div class="carousel-inner">
 			<div class="carousel-item active">
-				<img src="Images/doc1.jpg" class="d-block w-100" alt="Loading..."
+				<img src="Images/doc1.jpg" class="d-block w-100" alt="Doctor ready to care for patients"
 					height="400px">
 			</div>
 			<div class="carousel-item">
-				<img src="Images/doc2.jpg" class="d-block w-100" alt="Loading..."
+				<img src="Images/doc2.jpg" class="d-block w-100" alt="Medical team at work"
 					height="400px">
 			</div>
 			<div class="carousel-item">
-				<img src="Images/doc3.jpg" class="d-block w-100" alt="Loading..."
+				<img src="Images/doc3.jpg" class="d-block w-100" alt="Doctor consultation"
 					height="400px">
 			</div>
 		</div>
@@ -59,8 +61,8 @@
 		</button>
 	</div>
 
-	<div class="container p-3">
-		<p class="text-center fs-2">Key features of our Hospital</p>
+	<div class="container py-4 py-md-5">
+		<div class="page-heading text-center"><span class="auth-kicker">Why MediHome</span><h2 class="mt-2">A more thoughtful care experience</h2><p class="mb-0">Support for every step of your visit.</p></div>
 		<div class="row">
 			<div class="col-md-8 p-5">
 				<div class="row">
@@ -164,6 +166,7 @@
 			</div>
 		</div>
 	</div>
+	</main>
 	<%@include file="Component/footer.jsp"%>
 </body>
 </html>

@@ -21,7 +21,8 @@ Doctor d = dao.getDoctorById(id);
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Edit Doctor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit doctor | MediHome</title>
 
 <%@include file="../Component/allcss.jsp"%>
 
@@ -30,17 +31,17 @@ Doctor d = dao.getDoctorById(id);
 
 	<%@include file="navbar.jsp"%>
 
-	<div class="container p-4">
+	<main class="container py-4 py-md-5">
 
 		<div class="row">
 
-			<div class="col-md-6 offset-md-3">
+			<div class="col-md-8 col-lg-6 mx-auto">
 
 				<div class="card">
 
 					<div class="card-body">
 
-						<h3 class="text-center text-success">Edit Doctor</h3>
+						<div class="text-center mb-4"><span class="auth-kicker">Administration</span><h1 class="h3 mt-2 mb-0">Edit doctor profile</h1><p class="text-muted mt-2 mb-0">Update the provider’s account details.</p></div>
 
 						<form action="../updateDoctor" method="post">
 
@@ -62,7 +63,7 @@ Doctor d = dao.getDoctorById(id);
 
 							<div class="mb-3">
 
-								<label>Password</label> <input type="text" name="password"
+								<label>Password</label> <input type="password" name="password"
 									value="<%=d.getPassword()%>" class="form-control" required>
 
 							</div>
@@ -88,7 +89,7 @@ Doctor d = dao.getDoctorById(id);
 
 		</div>
 
-	</div>
+	</main>
 
 </body>
 </html>

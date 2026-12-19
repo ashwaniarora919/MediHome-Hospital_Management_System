@@ -6,6 +6,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Doctor Login</title>
 <%@include file="Component/allcss.jsp"%>
 <style type="text/css">
@@ -17,12 +18,12 @@
 <body>
 	<%@include file="Component/navbar.jsp"%>
 
-	<div class="container p-5">
+	<main class="container auth-shell">
 		<div class="row">
-			<div class="col-md-4 offset-md-4">
-				<div class="card point-card">
+			<div class="col-md-7 col-lg-5">
+				<div class="card point-card auth-card">
 					<div class="card-body">
-						<p class="fs-4 text-center">Doctor Login</p>
+						<div class="text-center mb-4"><span class="auth-kicker">Doctor workspace</span><h1 class="h3 mt-2 mb-0">Doctor sign in</h1><p class="text-muted mt-2 mb-0">Access your patient appointment list.</p></div>
 
 						<%
 						String errorMsg = (String) session.getAttribute("errorMsg");
@@ -57,6 +58,6 @@
 				</div>
 			</div>
 		</div>
-	</div>
+	</main>
 </body>
 </html>

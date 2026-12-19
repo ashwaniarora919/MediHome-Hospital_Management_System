@@ -25,6 +25,7 @@ if (doc == null) {
 <html>
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Patients</title>
 <%@include file="../Component/allcss.jsp"%>
 </head>
@@ -33,11 +34,11 @@ if (doc == null) {
 
 	<%@include file="navbar.jsp"%>
 
-	<div class="container p-4">
+	<main class="container py-4 py-md-5">
 
-		<h3 class="text-center text-success">Patient Appointments</h3>
+		<div class="page-heading"><span class="auth-kicker">Doctor workspace</span><h1 class="mt-2 mb-1">Patient appointments</h1><p class="mb-0">Appointments assigned to your care.</p></div>
 
-		<table class="table table-bordered">
+		<div class="table-wrap"><table class="table">
 
 			<thead>
 
@@ -79,9 +80,9 @@ if (doc == null) {
 
 			</tbody>
 
-		</table>
+		</table></div>
 
-	</div>
+	</main>
 
 </body>
 </html>

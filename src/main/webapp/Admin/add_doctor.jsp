@@ -12,7 +12,8 @@ if(session.getAttribute("adminObj")==null){
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Add Doctor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add doctor | MediHome</title>
 
 <%@include file="../Component/allcss.jsp"%>
 
@@ -21,17 +22,17 @@ if(session.getAttribute("adminObj")==null){
 
 	<%@include file="navbar.jsp"%>
 
-	<div class="container p-5">
+	<main class="container auth-shell">
 
 		<div class="row">
 
-			<div class="col-md-5 offset-md-3">
+			<div class="col-md-8 col-lg-6">
 
 				<div class="card">
 
 					<div class="card-body">
 
-						<p class="fs-3 text-center">Add Doctor</p>
+						<div class="text-center mb-4"><span class="auth-kicker">Administration</span><h1 class="h3 mt-2 mb-0">Add a doctor</h1><p class="text-muted mt-2 mb-0">Create a profile for a new care provider.</p></div>
 
 						<%
 						String succMsg = (String) session.getAttribute("succMsg");
@@ -82,7 +83,7 @@ if(session.getAttribute("adminObj")==null){
 
 		</div>
 
-	</div>
+	</main>
 
 </body>
 </html>

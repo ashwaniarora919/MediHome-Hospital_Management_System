@@ -26,6 +26,7 @@ if(user==null){
 <html>
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Appointments</title>
 
 <%@include file="../Component/allcss.jsp"%>
@@ -35,13 +36,11 @@ if(user==null){
 
 <%@include file="navbar.jsp"%>
 
-<div class="container p-4">
+<main class="container py-4 py-md-5">
 
-<h3 class="text-center text-success">
-My Appointments
-</h3>
+	<div class="page-heading"><span class="auth-kicker">Patient portal</span><h1 class="mt-2 mb-1">My appointments</h1><p class="mb-0">See the details and current status of your requests.</p></div>
 
-<table class="table table-bordered">
+<div class="table-wrap"><table class="table">
 
 <thead>
 
@@ -97,9 +96,9 @@ ddao.getDoctorById(ap.getDoctorId());
 
 </tbody>
 
-</table>
+</table></div>
 
-</div>
+</main>
 
 </body>
 </html>

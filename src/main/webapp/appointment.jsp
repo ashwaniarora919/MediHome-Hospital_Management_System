@@ -20,6 +20,7 @@ if (user == null) {
 <html>
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book Appointment</title>
 
 <%@include file="Component/allcss.jsp"%>
@@ -35,7 +36,12 @@ if (user == null) {
 
 	<%@include file="User/navbar.jsp"%>
 
-	<div class="container p-3">
+	<main class="container py-4 py-md-5">
+		<div class="page-heading text-center">
+			<span class="auth-kicker">Patient portal</span>
+			<h1 class="mt-2 mb-1">Book an appointment</h1>
+			<p class="mb-0">Share a few details and select the doctor you would like to see.</p>
+		</div>
 
 		<div class="row">
 
@@ -45,7 +51,7 @@ if (user == null) {
 
 					<div class="card-body">
 
-						<p class="fs-3 text-center">Book Appointment</p>
+						<p class="fs-3 text-center fw-semibold">Appointment details</p>
 
 						<form action="appointment" method="post">
 
@@ -198,7 +204,7 @@ if (user == null) {
 
 		</div>
 
-	</div>
+	</main>
 
 </body>
 </html>

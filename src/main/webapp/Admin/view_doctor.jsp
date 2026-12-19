@@ -14,7 +14,8 @@ if(session.getAttribute("adminObj")==null){
 <html>
 <head>
 <meta charset="UTF-8">
-<title>View Doctors</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doctors | MediHome</title>
 
 <%@include file="../Component/allcss.jsp"%>
 
@@ -23,15 +24,15 @@ if(session.getAttribute("adminObj")==null){
 
 	<%@include file="navbar.jsp"%>
 
-	<div class="container p-4">
+	<main class="container py-4 py-md-5">
 
 		<div class="card">
 
 			<div class="card-body">
 
-				<h3 class="text-center text-success">View Doctors</h3>
+				<div class="page-heading"><span class="auth-kicker">Administration</span><h1 class="mt-2 mb-1">Doctors</h1><p class="mb-0">Manage the doctors available in MediHome.</p></div>
 
-				<table class="table table-bordered table-striped">
+				<div class="table-wrap"><table class="table table-striped">
 
 					<thead class="table-success">
 
@@ -39,7 +40,6 @@ if(session.getAttribute("adminObj")==null){
 							<th>ID</th>
 							<th>Full Name</th>
 							<th>Email</th>
-							<th>Password</th>
 							<th>Specialist</th>
 							<th>Action</th>
 						</tr>
@@ -64,7 +64,6 @@ if(session.getAttribute("adminObj")==null){
 
 							<td><%=d.getEmail()%></td>
 
-							<td><%=d.getPassword()%></td>
 
 							<td><%=d.getSpecialist()%></td>
 
@@ -82,13 +81,13 @@ if(session.getAttribute("adminObj")==null){
 
 					</tbody>
 
-				</table>
+				</table></div>
 
 			</div>
 
 		</div>
 
-	</div>
+	</main>
 
 </body>
 </html>

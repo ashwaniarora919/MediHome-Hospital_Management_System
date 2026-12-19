@@ -15,3 +15,4 @@
 	crossorigin="anonymous">
 	
 </script>
+<link rel="stylesheet" href="<%=request.getContextPath()%>/css/app.css">

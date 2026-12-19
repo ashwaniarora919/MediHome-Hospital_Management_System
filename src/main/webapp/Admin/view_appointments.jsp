@@ -14,6 +14,7 @@ if(session.getAttribute("adminObj")==null){
 <html>
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>All Appointments</title>
 <%@include file="../Component/allcss.jsp"%>
 </head>
@@ -21,13 +22,11 @@ if(session.getAttribute("adminObj")==null){
 
 <%@include file="navbar.jsp"%>
 
-<div class="container p-4">
+<main class="container py-4 py-md-5">
 
-	<h3 class="text-center text-success mb-4">
-		All Appointments
-	</h3>
+	<div class="page-heading"><span class="auth-kicker">Administration</span><h1 class="mt-2 mb-1">Appointments</h1><p class="mb-0">Review patient appointment requests.</p></div>
 
-	<table class="table table-bordered table-striped">
+	<div class="table-wrap"><table class="table table-striped">
 
 		<thead class="table-success">
 
@@ -71,9 +70,9 @@ if(session.getAttribute("adminObj")==null){
 
 		</tbody>
 
-	</table>
+	</table></div>
 
-</div>
+</main>
 
 </body>
 </html>
