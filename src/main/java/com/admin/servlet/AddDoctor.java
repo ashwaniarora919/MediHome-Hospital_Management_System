@@ -5,6 +5,7 @@ import java.io.IOException;
 import com.dao.DoctorDAO;
 import com.db.DBConnect;
 import com.entity.Doctor;
+import com.util.PasswordUtil;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -18,6 +19,7 @@ public class AddDoctor extends HttpServlet {
 
 	@Override
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		if (req.getSession(false) == null || req.getSession(false).getAttribute("adminObj") == null) { resp.sendError(401); return; }
 
 		try {
 
@@ -29,7 +31,7 @@ public class AddDoctor extends HttpServlet {
 
 			String specialist = req.getParameter("specialist");
 
-			Doctor d = new Doctor(fullName, email, password, specialist);
+			Doctor d = new Doctor(fullName, email, PasswordUtil.hash(password), specialist);
 
 			DoctorDAO dao = new DoctorDAO(DBConnect.getConn());
 

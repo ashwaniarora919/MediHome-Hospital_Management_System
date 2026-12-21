@@ -78,15 +78,15 @@ ddao.getDoctorById(ap.getDoctorId());
 
 <tr>
 
-<td><%=d.getFullName()%></td>
+<td><%=d == null ? "Doctor unavailable" : com.util.HtmlUtil.escape(d.getFullName())%></td>
 
-<td><%=d.getSpecialist()%></td>
+<td><%=d == null ? "" : com.util.HtmlUtil.escape(d.getSpecialist())%></td>
 
-<td><%=ap.getAppointmentDate()%></td>
+<td><%=com.util.HtmlUtil.escape(ap.getAppointmentDate())%></td>
 
-<td><%=ap.getDiseases()%></td>
+<td><%=com.util.HtmlUtil.escape(ap.getDiseases())%></td>
 
-<td><%=ap.getStatus()%></td>
+<td><%=com.util.HtmlUtil.escape(ap.getStatus())%></td>
 
 </tr>
 

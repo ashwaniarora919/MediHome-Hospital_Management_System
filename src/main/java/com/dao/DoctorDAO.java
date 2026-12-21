@@ -6,8 +6,9 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.entity.Appointment;
+// import com.entity.Appointment;
 import com.entity.Doctor;
+import com.util.PasswordUtil;
 
 public class DoctorDAO {
 
@@ -64,7 +65,7 @@ public class DoctorDAO {
 				d.setId(rs.getInt("id"));
 				d.setFullName(rs.getString("full_name"));
 				d.setEmail(rs.getString("email"));
-				d.setPassword(rs.getString("password"));
+				// Passwords are never needed by list views.
 				d.setSpecialist(rs.getString("specialist"));
 
 				list.add(d);
@@ -108,23 +109,24 @@ public class DoctorDAO {
 
 		try {
 
-			String sql = "select * from doctor where email=? and password=?";
+			String sql = "select * from doctor where email=?";
 
 			PreparedStatement ps = conn.prepareStatement(sql);
 
 			ps.setString(1, email);
-			ps.setString(2, password);
 
 			ResultSet rs = ps.executeQuery();
 
-			if (rs.next()) {
+			if (rs.next() && PasswordUtil.verify(password, rs.getString("password"))) {
 
 				d = new Doctor();
 
 				d.setId(rs.getInt("id"));
 				d.setFullName(rs.getString("full_name"));
 				d.setEmail(rs.getString("email"));
-				d.setPassword(rs.getString("password"));
+				String storedPassword = rs.getString("password");
+				if (PasswordUtil.needsUpgrade(storedPassword))
+					updateStoredPassword(d.getId(), PasswordUtil.hash(password));
 				d.setSpecialist(rs.getString("specialist"));
 			}
 
@@ -189,18 +191,16 @@ public class DoctorDAO {
 
 		return i;
 	}
-	
+
 	public boolean updateDoctor(Doctor d) {
 
 		boolean f = false;
 
 		try {
 
-			String sql =
-			"update doctor set full_name=?,email=?,password=?,specialist=? where id=?";
+			String sql = "update doctor set full_name=?,email=?,password=?,specialist=? where id=?";
 
-			PreparedStatement ps =
-			conn.prepareStatement(sql);
+			PreparedStatement ps = conn.prepareStatement(sql);
 
 			ps.setString(1, d.getFullName());
 			ps.setString(2, d.getEmail());
@@ -210,41 +210,49 @@ public class DoctorDAO {
 
 			int i = ps.executeUpdate();
 
-			if(i == 1) {
+			if (i == 1) {
 				f = true;
 			}
 
-		} catch(Exception e) {
+		} catch (Exception e) {
 			e.printStackTrace();
 		}
 
 		return f;
 	}
-	
+
 	public boolean checkDoctorEmail(String email) {
 
 		boolean f = false;
 
 		try {
 
-			String sql =
-			"select * from doctor where email=?";
+			String sql = "select * from doctor where email=?";
 
-			PreparedStatement ps =
-			conn.prepareStatement(sql);
+			PreparedStatement ps = conn.prepareStatement(sql);
 
 			ps.setString(1, email);
 
 			ResultSet rs = ps.executeQuery();
 
-			if(rs.next()) {
+			if (rs.next()) {
 				f = true;
 			}
 
-		} catch(Exception e) {
+		} catch (Exception e) {
 			e.printStackTrace();
 		}
 
 		return f;
+	}
+
+	private void updateStoredPassword(int id, String password) {
+		try (PreparedStatement ps = conn.prepareStatement("update doctor set password=? where id=?")) {
+			ps.setString(1, password);
+			ps.setInt(2, id);
+			ps.executeUpdate();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 }

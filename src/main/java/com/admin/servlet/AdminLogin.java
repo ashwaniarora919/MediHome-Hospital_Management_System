@@ -23,7 +23,12 @@ public class AdminLogin extends HttpServlet {
 
 			HttpSession session = req.getSession();
 
-			if ("admin@gmail.com".equals(email) && "admin".equals(password)) {
+			String configuredEmail = System.getenv("MEDIHOME_ADMIN_EMAIL");
+			String configuredPassword = System.getenv("MEDIHOME_ADMIN_PASSWORD");
+			if (configuredEmail != null && configuredPassword != null
+					&& configuredEmail.equals(email) && configuredPassword.equals(password)) {
+				session.invalidate();
+				session = req.getSession(true);
 				session.setAttribute("adminObj", new User());
 				resp.sendRedirect("Admin/index.jsp");
 			} else {

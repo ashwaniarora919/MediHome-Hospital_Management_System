@@ -19,6 +19,11 @@ After installing Java, open a new terminal and confirm `java -version` and `java
 
 ## Build and run on Windows
 
+Before starting Tomcat, configure the admin credentials in its environment:
+`MEDIHOME_ADMIN_EMAIL` and `MEDIHOME_ADMIN_PASSWORD`. The application fails
+closed for admin login if either value is missing. Do not use a default or
+commit the values to source control.
+
 From this project directory, run:
 
 ```powershell

@@ -81,8 +81,6 @@ if (user == null) {
 							}
 							%>
 
-							<input type="hidden" name="userId" value="<%=user.getId()%>">
-
 							<div class="row">
 
 								<div class="col-md-6">
@@ -169,8 +167,8 @@ if (user == null) {
 										for (Doctor d : list) {
 										%>
 
-										<option value="<%=d.getId()%>">
-											<%=d.getFullName()%> (<%=d.getSpecialist()%>)
+						<option value="<%=d.getId()%>">
+							<%=com.util.HtmlUtil.escape(d.getFullName())%> (<%=com.util.HtmlUtil.escape(d.getSpecialist())%>)
 										</option>
 
 										<%

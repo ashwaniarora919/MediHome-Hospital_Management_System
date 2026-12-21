@@ -5,6 +5,7 @@ import java.io.IOException;
 import com.dao.UserDAO;
 import com.db.DBConnect;
 import com.entity.User;
+import com.util.PasswordUtil;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -24,7 +25,7 @@ public class UserRegister extends HttpServlet {
 
 		String password = req.getParameter("password");
 
-		User u = new User(fullName, email, password);
+		User u = new User(fullName, email, PasswordUtil.hash(password));
 
 		UserDAO dao = new UserDAO(DBConnect.getConn());
 		

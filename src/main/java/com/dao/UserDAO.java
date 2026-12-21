@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.entity.User;
+import com.util.PasswordUtil;
 
 public class UserDAO {
 
@@ -34,14 +35,14 @@ public class UserDAO {
 
 				String dbPassword = rs.getString("password");
 
-				if (password.equals(dbPassword)) {
+				if (PasswordUtil.verify(password, dbPassword)) {
 
 					u = new User();
 
 					u.setId(rs.getInt("id"));
 					u.setFullName(rs.getString("full_name"));
 					u.setEmail(rs.getString("email"));
-					u.setPassword(rs.getString("password"));
+					if (PasswordUtil.needsUpgrade(dbPassword)) upgradePassword(u.getId(), PasswordUtil.hash(password));
 				}
 			}
 
@@ -156,6 +157,12 @@ public class UserDAO {
 		}
 
 		return list;
+	}
+
+	private void upgradePassword(int id, String password) {
+		try (PreparedStatement ps = conn.prepareStatement("update user set password=? where id=?")) {
+			ps.setString(1, password); ps.setInt(2, id); ps.executeUpdate();
+		} catch (Exception e) { e.printStackTrace(); }
 	}
 
 }

@@ -15,6 +15,7 @@ int id = Integer.parseInt(request.getParameter("id"));
 DoctorDAO dao = new DoctorDAO(DBConnect.getConn());
 
 Doctor d = dao.getDoctorById(id);
+if (d == null) { response.sendError(404); return; }
 %>
 
 <!DOCTYPE html>
@@ -50,28 +51,28 @@ Doctor d = dao.getDoctorById(id);
 							<div class="mb-3">
 
 								<label>Full Name</label> <input type="text" name="fullname"
-									value="<%=d.getFullName()%>" class="form-control" required>
+								value="<%=com.util.HtmlUtil.escape(d.getFullName())%>" class="form-control" required>
 
 							</div>
 
 							<div class="mb-3">
 
 								<label>Email</label> <input type="email" name="email"
-									value="<%=d.getEmail()%>" class="form-control" required>
+								value="<%=com.util.HtmlUtil.escape(d.getEmail())%>" class="form-control" required>
 
 							</div>
 
 							<div class="mb-3">
 
-								<label>Password</label> <input type="password" name="password"
-									value="<%=d.getPassword()%>" class="form-control" required>
+							<label>New Password (leave blank to keep current password)</label> <input type="password" name="password"
+									class="form-control">
 
 							</div>
 
 							<div class="mb-3">
 
 								<label>Specialist</label> <input type="text" name="specialist"
-									value="<%=d.getSpecialist()%>" class="form-control" required>
+								value="<%=com.util.HtmlUtil.escape(d.getSpecialist())%>" class="form-control" required>
 
 							</div>
 

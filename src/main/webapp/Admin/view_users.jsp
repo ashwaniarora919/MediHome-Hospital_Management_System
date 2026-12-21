@@ -50,8 +50,8 @@ if(session.getAttribute("adminObj")==null){
 
 			<tr>
 				<td><%=u.getId()%></td>
-				<td><%=u.getFullName()%></td>
-				<td><%=u.getEmail()%></td>
+				<td><%=com.util.HtmlUtil.escape(u.getFullName())%></td>
+				<td><%=com.util.HtmlUtil.escape(u.getEmail())%></td>
 			</tr>
 
 			<%

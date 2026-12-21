@@ -56,12 +56,12 @@ if(session.getAttribute("adminObj")==null){
 
 			<tr>
 				<td><%=ap.getId()%></td>
-				<td><%=ap.getFullName()%></td>
-				<td><%=ap.getGender()%></td>
-				<td><%=ap.getAge()%></td>
-				<td><%=ap.getAppointmentDate()%></td>
-				<td><%=ap.getDiseases()%></td>
-				<td><%=ap.getStatus()%></td>
+				<td><%=com.util.HtmlUtil.escape(ap.getFullName())%></td>
+				<td><%=com.util.HtmlUtil.escape(ap.getGender())%></td>
+				<td><%=com.util.HtmlUtil.escape(ap.getAge())%></td>
+				<td><%=com.util.HtmlUtil.escape(ap.getAppointmentDate())%></td>
+				<td><%=com.util.HtmlUtil.escape(ap.getDiseases())%></td>
+				<td><%=com.util.HtmlUtil.escape(ap.getStatus())%></td>
 			</tr>
 
 			<%

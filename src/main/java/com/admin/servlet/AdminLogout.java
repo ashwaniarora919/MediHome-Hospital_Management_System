@@ -2,7 +2,7 @@ package com.admin.servlet;
 
 import java.io.IOException;
 
-import com.entity.User;
+// import com.entity.User;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
