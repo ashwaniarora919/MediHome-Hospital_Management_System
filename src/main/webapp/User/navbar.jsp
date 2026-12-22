@@ -10,6 +10,7 @@ User u = (User) session.getAttribute("userObj");
 			<ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
 				<li class="nav-item"><a class="nav-link" href="<%=request.getContextPath()%>/User/index.jsp">Dashboard</a></li>
 				<li class="nav-item"><a class="nav-link" href="<%=request.getContextPath()%>/appointment.jsp">Book appointment</a></li>
+				<li class="nav-item ms-lg-2"><button type="button" class="btn btn-outline-light btn-sm theme-toggle" aria-pressed="false" aria-label="Switch to dark mode"><i class="fa-solid fa-moon" aria-hidden="true"></i> <span class="theme-toggle-label">Dark mode</span></button></li>
 			</ul>
 			<div class="dropdown ms-lg-3">
 				<button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"><%=com.util.HtmlUtil.escape(u.getFullName())%></button>

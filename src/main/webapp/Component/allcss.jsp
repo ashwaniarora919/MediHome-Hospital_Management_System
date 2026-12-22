@@ -15,4 +15,16 @@
 	crossorigin="anonymous">
 	
 </script>
+<script>
+	(function () {
+		try {
+			var savedTheme = localStorage.getItem("medihome-theme");
+			var systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+			document.documentElement.dataset.theme = savedTheme || (systemPrefersDark ? "dark" : "light");
+		} catch (error) {
+			document.documentElement.dataset.theme = "light";
+		}
+	})();
+</script>
 <link rel="stylesheet" href="<%=request.getContextPath()%>/css/app.css">
+<script src="<%=request.getContextPath()%>/js/theme.js" defer></script>

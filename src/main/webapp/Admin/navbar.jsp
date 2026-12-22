@@ -20,6 +20,7 @@
 					href="view_doctor.jsp"> View Doctors </a></li>
 				<li class="nav-item"><a class="nav-link" href="view_users.jsp">Users</a></li>
 				<li class="nav-item"><a class="nav-link" href="view_appointments.jsp">Appointments</a></li>
+				<li class="nav-item ms-lg-2"><button type="button" class="btn btn-outline-light btn-sm theme-toggle" aria-pressed="false" aria-label="Switch to dark mode"><i class="fa-solid fa-moon" aria-hidden="true"></i> <span class="theme-toggle-label">Dark mode</span></button></li>
 
 			</ul>
 
