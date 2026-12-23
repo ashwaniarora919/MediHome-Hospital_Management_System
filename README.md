@@ -15,11 +15,11 @@ After installing Java, open a new terminal and confirm `java -version` and `java
 
 1. Start the MySQL server.
 2. In MySQL Workbench or the MySQL command line, run [`database/schema.sql`](database/schema.sql).
-3. Open `src/main/java/com/db/DBConnect.java` locally and set its JDBC URL, username, and password for your MySQL installation. The JDBC URL should use the `medihome` database created by the schema. Keep real credentials out of Git; do not commit them.
+3. `DBConnect.java` is configured for the TiDB Cloud `medihome` database. Set `DB_PASSWORD` in the environment used to start Tomcat. The password is intentionally not stored in source control.
 
 ## Build and run on Windows
 
-Before starting Tomcat, configure the admin credentials in its environment:
+Before starting Tomcat, configure `DB_PASSWORD` and the admin credentials in its environment:
 `MEDIHOME_ADMIN_EMAIL` and `MEDIHOME_ADMIN_PASSWORD`. The application fails
 closed for admin login if either value is missing. Do not use a default or
 commit the values to source control.

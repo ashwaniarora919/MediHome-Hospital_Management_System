@@ -6,35 +6,27 @@ import java.sql.DriverManager;
 
 public class DBConnect {
 	private static Connection c;
-	//
-	// public static Connection getConn() {
-	// try {
-	// Class.forName("com.mysql.cj.jdbc.Driver");
-	// c =
-	// DriverManager.getConnection("jdbc:mysql://localhost:3306/HospitalManagementSystem",
-	// "root", "mysql");
-	//// Statement st = c.createStatement();
-	//// st.executeUpdate("");
-	//// c.close();
-	// } catch (Exception e) {
-	// e.printStackTrace();
-	// }
-	// return c;
-	// }
-	// }
+	private static final String DB_URL = "jdbc:mysql://gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/medihome?sslMode=VERIFY_IDENTITY";
+	private static final String DB_USER = "Tyir3qP7G4xk2HA.root";
 
 	public static Connection getConn() {
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
 
-			c = DriverManager.getConnection("jdbc:mysql://localhost:3306/HospitalManagementSystem", "root", "mysql");
+			String password = System.getenv("DB_PASSWORD");
 
-			// System.out.println("DATABASE CONNECTED SUCCESSFULLY");
+			if (password == null || password.isBlank()) {
+				System.err.println("[DBConnect] Missing DB_PASSWORD environment variable");
+				return null;
+			}
+
+			c = DriverManager.getConnection(DB_URL, DB_USER, password);
+			System.out.println("[DBConnect] Database connection established");
 
 		} catch (Exception e) {
+			System.err.println("[DBConnect] Connection failed: " + e.getMessage());
 			e.printStackTrace();
 		}
-
 		return c;
 	}
 }
