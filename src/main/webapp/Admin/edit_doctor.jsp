@@ -34,9 +34,9 @@ if (d == null) { response.sendError(404); return; }
 
 	<main class="container py-4 py-md-5">
 
-		<div class="row">
+		<div class="row justify-content-center">
 
-			<div class="col-md-8 col-lg-6 mx-auto">
+			<div class="col-12 col-sm-10 col-md-8 col-lg-6">
 
 				<div class="card">
 
@@ -76,9 +76,7 @@ if (d == null) { response.sendError(404); return; }
 
 							</div>
 
-							<button class="btn btn-success col-md-12">Update Doctor
-
-							</button>
+							<button type="submit" class="btn btn-success w-100">Update Doctor</button>
 
 						</form>
 

@@ -27,7 +27,7 @@
 			<div class="dropdown ms-lg-3">
 				<button class="btn btn-light dropdown-toggle" type="button"
 					data-bs-toggle="dropdown" aria-expanded="false">Admin</button>
-				<ul class="dropdown-menu">
+				<ul class="dropdown-menu dropdown-menu-end">
 					<li><a class="dropdown-item" href="../adminLogout">Logout</a></li>
 				</ul>
 			</div>

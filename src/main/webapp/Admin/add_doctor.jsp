@@ -23,66 +23,58 @@ if(session.getAttribute("adminObj")==null){
 	<%@include file="navbar.jsp"%>
 
 	<main class="container auth-shell">
+		<div class="card auth-card auth-card--wide">
+			<div class="card-body">
 
-		<div class="row">
-
-			<div class="col-md-8 col-lg-6">
-
-				<div class="card">
-
-					<div class="card-body">
-
-						<div class="text-center mb-4"><span class="auth-kicker">Administration</span><h1 class="h3 mt-2 mb-0">Add a doctor</h1><p class="text-muted mt-2 mb-0">Create a profile for a new care provider.</p></div>
-
-						<%
-						String succMsg = (String) session.getAttribute("succMsg");
-
-						if (succMsg != null) {
-						%>
-
-						<p class="text-center text-success">
-							<%=succMsg%>
-						</p>
-
-						<%
-						session.removeAttribute("succMsg");
-						}
-						%>
-
-						<form action="../addDoctor" method="post">
-
-							<div class="mb-3">
-								<label>Full Name</label> <input type="text" name="fullName"
-									required class="form-control">
-							</div>
-
-							<div class="mb-3">
-								<label>Email</label> <input type="email" name="email" required
-									class="form-control">
-							</div>
-
-							<div class="mb-3">
-								<label>Password</label> <input type="password" name="password"
-									required class="form-control">
-							</div>
-
-							<div class="mb-3">
-								<label>Specialist</label> <input type="text" name="specialist"
-									required class="form-control">
-							</div>
-
-							<button class="btn btn-success col-md-12">Add Doctor</button>
-
-						</form>
-
-					</div>
-
+				<div class="text-center mb-4">
+					<span class="auth-kicker">Administration</span>
+					<h1 class="h3 mt-2 mb-0">Add a doctor</h1>
+					<p class="text-muted mt-2 mb-0">Create a profile for a new care provider.</p>
 				</div>
 
+				<%
+				String succMsg = (String) session.getAttribute("succMsg");
+
+				if (succMsg != null) {
+				%>
+
+				<div class="alert alert-success text-center" role="alert">
+					<%=succMsg%>
+				</div>
+
+				<%
+				session.removeAttribute("succMsg");
+				}
+				%>
+
+				<form action="../addDoctor" method="post">
+
+					<div class="mb-3">
+						<label class="form-label">Full Name</label> <input type="text" name="fullName"
+							required class="form-control">
+					</div>
+
+					<div class="mb-3">
+						<label class="form-label">Email</label> <input type="email" name="email" required
+							class="form-control">
+					</div>
+
+					<div class="mb-3">
+						<label class="form-label">Password</label> <input type="password" name="password"
+							required class="form-control">
+					</div>
+
+					<div class="mb-3">
+						<label class="form-label">Specialist</label> <input type="text" name="specialist"
+							required class="form-control">
+					</div>
+
+					<button type="submit" class="btn btn-success w-100">Add Doctor</button>
+
+				</form>
+
 			</div>
-
 		</div>
-
 	</main>
 
 </body>

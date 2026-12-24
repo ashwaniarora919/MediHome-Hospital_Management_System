@@ -66,12 +66,16 @@ if(session.getAttribute("adminObj")==null){
 
 							<td><%=com.util.HtmlUtil.escape(d.getSpecialist())%></td>
 
-							<td><a href="edit_doctor.jsp?id=<%=d.getId()%>"
-								class="btn btn-sm btn-primary"> Edit </a>
-							<form action="../deleteDoctor" method="post" class="d-inline" onsubmit="return confirm('Delete this doctor?')">
-								<input type="hidden" name="id" value="<%=d.getId()%>">
-								<button class="btn btn-sm btn-danger" type="submit">Delete</button>
-							</form></td>
+							<td>
+								<div class="d-flex flex-wrap gap-2">
+									<a href="edit_doctor.jsp?id=<%=d.getId()%>"
+										class="btn btn-sm btn-primary">Edit</a>
+									<form action="../deleteDoctor" method="post" class="d-inline" onsubmit="return confirm('Delete this doctor?')">
+										<input type="hidden" name="id" value="<%=d.getId()%>">
+										<button class="btn btn-sm btn-danger" type="submit">Delete</button>
+									</form>
+								</div>
+							</td>
 
 						</tr>
 

@@ -25,12 +25,6 @@ if (user == null) {
 
 <%@include file="Component/allcss.jsp"%>
 
-<style>
-.paint-card {
-	box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.3);
-}
-</style>
-
 </head>
 <body>
 
@@ -43,15 +37,15 @@ if (user == null) {
 			<p class="mb-0">Share a few details and select the doctor you would like to see.</p>
 		</div>
 
-		<div class="row">
+		<div class="row justify-content-center">
 
-			<div class="col-md-6 offset-md-3">
+			<div class="col-12 col-md-10 col-lg-8 col-xl-7">
 
-				<div class="card paint-card">
+				<div class="card">
 
 					<div class="card-body">
 
-						<p class="fs-3 text-center fw-semibold">Appointment details</p>
+						<p class="fs-3 text-center fw-semibold mb-4">Appointment details</p>
 
 						<form action="appointment" method="post">
 
@@ -81,18 +75,18 @@ if (user == null) {
 							}
 							%>
 
-							<div class="row">
+							<div class="row g-3">
 
-								<div class="col-md-6">
+								<div class="col-12 col-md-6">
 
-									<label>Full Name</label> <input type="text"
+									<label class="form-label">Full Name</label> <input type="text"
 										class="form-control" name="fullName" required>
 
 								</div>
 
-								<div class="col-md-6">
+								<div class="col-12 col-md-6">
 
-									<label>Gender</label> <select class="form-control"
+									<label class="form-label">Gender</label> <select class="form-select"
 										name="gender" required>
 
 										<option value="">--Select--</option>
@@ -107,54 +101,54 @@ if (user == null) {
 
 							</div>
 
-							<div class="row mt-3">
+							<div class="row g-3 mt-1">
 
-								<div class="col-md-6">
+								<div class="col-12 col-md-6">
 
-									<label>Age</label> <input type="text" class="form-control"
+									<label class="form-label">Age</label> <input type="text" class="form-control"
 										name="age" required>
 
 								</div>
 
-								<div class="col-md-6">
+								<div class="col-12 col-md-6">
 
-									<label>Appointment Date</label> <input type="date"
+									<label class="form-label">Appointment Date</label> <input type="date"
 										class="form-control" name="appointmentDate" required>
 
 								</div>
 
 							</div>
 
-							<div class="row mt-3">
+							<div class="row g-3 mt-1">
 
-								<div class="col-md-6">
+								<div class="col-12 col-md-6">
 
-									<label>Email</label> <input type="email" class="form-control"
+									<label class="form-label">Email</label> <input type="email" class="form-control"
 										name="email" required>
 
 								</div>
 
-								<div class="col-md-6">
+								<div class="col-12 col-md-6">
 
-									<label>Phone No</label> <input type="text" class="form-control"
+									<label class="form-label">Phone No</label> <input type="text" class="form-control"
 										name="phone" required>
 
 								</div>
 
 							</div>
 
-							<div class="row mt-3">
+							<div class="row g-3 mt-1">
 
-								<div class="col-md-6">
+								<div class="col-12 col-md-6">
 
-									<label>Diseases</label> <input type="text" class="form-control"
+									<label class="form-label">Diseases</label> <input type="text" class="form-control"
 										name="diseases" required>
 
 								</div>
 
-								<div class="col-md-6">
+								<div class="col-12 col-md-6">
 
-									<label>Doctor</label> <select class="form-control"
+									<label class="form-label">Doctor</label> <select class="form-select"
 										name="doctorId" required>
 
 										<option value="">--Select Doctor--</option>
@@ -183,13 +177,13 @@ if (user == null) {
 
 							<div class="mt-3">
 
-								<label>Full Address</label>
+								<label class="form-label">Full Address</label>
 
 								<textarea rows="4" class="form-control" name="address" required></textarea>
 
 							</div>
 
-							<button class="btn btn-success col-md-12 mt-3">Book
+							<button type="submit" class="btn btn-success w-100 mt-4">Book
 								Appointment</button>
 
 						</form>
