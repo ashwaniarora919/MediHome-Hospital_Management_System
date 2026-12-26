@@ -26,5 +26,5 @@
 		}
 	})();
 </script>
-<link rel="stylesheet" href="<%=request.getContextPath()%>/css/app.css?v=2">
+<link rel="stylesheet" href="<%=request.getContextPath()%>/css/app.css?v=5">
 <script src="<%=request.getContextPath()%>/js/theme.js" defer></script>
