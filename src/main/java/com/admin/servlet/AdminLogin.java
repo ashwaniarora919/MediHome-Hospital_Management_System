@@ -2,7 +2,8 @@ package com.admin.servlet;
 
 import java.io.IOException;
 
-import com.entity.User;
+import com.dao.AdminDAO;
+import com.db.DBConnect;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -22,14 +23,12 @@ public class AdminLogin extends HttpServlet {
 			String password = req.getParameter("password");
 
 			HttpSession session = req.getSession();
-
-			String configuredEmail = System.getenv("MEDIHOME_ADMIN_EMAIL");
-			String configuredPassword = System.getenv("MEDIHOME_ADMIN_PASSWORD");
-			if (configuredEmail != null && configuredPassword != null
-					&& configuredEmail.equals(email) && configuredPassword.equals(password)) {
+			AdminDAO dao = new AdminDAO(DBConnect.getConn());
+			boolean authenticated = dao.ensureConfiguredAdmin() && dao.login(email, password);
+			if (authenticated) {
 				session.invalidate();
 				session = req.getSession(true);
-				session.setAttribute("adminObj", new User());
+				session.setAttribute("adminObj", Boolean.TRUE);
 				resp.sendRedirect("Admin/index.jsp");
 			} else {
 

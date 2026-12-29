@@ -19,10 +19,13 @@ After installing Java, open a new terminal and confirm `java -version` and `java
 
 ## Build and run on Windows
 
-Before starting Tomcat, configure `DB_PASSWORD` and the admin credentials in its environment:
-`MEDIHOME_ADMIN_EMAIL` and `MEDIHOME_ADMIN_PASSWORD`. The application fails
-closed for admin login if either value is missing. Do not use a default or
-commit the values to source control.
+Before starting Tomcat, configure `DB_PASSWORD` and the initial admin credentials
+in its environment: `MEDIHOME_ADMIN_EMAIL` and `MEDIHOME_ADMIN_PASSWORD`. On the
+first admin login, the application creates the initial account in the `admin`
+table with a hashed password, provided the table has no admin account yet. After
+that, admin login is checked against the database; changing the environment
+variables does not change an existing account. Do not use a default or commit
+these values to source control.
 
 From this project directory, run:
 
