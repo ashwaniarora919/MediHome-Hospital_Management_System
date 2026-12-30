@@ -24,14 +24,14 @@ public class DoctorDAO {
 
 		try {
 
-			String sql = "insert into doctor(full_name,email,password,specialist) values(?,?,?,?)";
+			String sql = "insert into doctor(full_name,email,password,specialization_id) values(?,?,?,?)";
 
 			PreparedStatement ps = conn.prepareStatement(sql);
 
 			ps.setString(1, d.getFullName());
 			ps.setString(2, d.getEmail());
 			ps.setString(3, d.getPassword());
-			ps.setString(4, d.getSpecialist());
+			ps.setInt(4, d.getSpecializationId());
 
 			int i = ps.executeUpdate();
 
@@ -52,7 +52,8 @@ public class DoctorDAO {
 
 		try {
 
-			String sql = "select * from doctor";
+			String sql = "select d.*, s.name as specialization_name from doctor d "
+					+ "join specialization s on s.id=d.specialization_id order by d.id";
 
 			PreparedStatement ps = conn.prepareStatement(sql);
 
@@ -66,7 +67,8 @@ public class DoctorDAO {
 				d.setFullName(rs.getString("full_name"));
 				d.setEmail(rs.getString("email"));
 				// Passwords are never needed by list views.
-				d.setSpecialist(rs.getString("specialist"));
+				d.setSpecializationId(rs.getInt("specialization_id"));
+				d.setSpecializationName(rs.getString("specialization_name"));
 
 				list.add(d);
 			}
@@ -109,7 +111,8 @@ public class DoctorDAO {
 
 		try {
 
-			String sql = "select * from doctor where email=?";
+			String sql = "select d.*, s.name as specialization_name from doctor d "
+					+ "join specialization s on s.id=d.specialization_id where d.email=?";
 
 			PreparedStatement ps = conn.prepareStatement(sql);
 
@@ -127,7 +130,8 @@ public class DoctorDAO {
 				String storedPassword = rs.getString("password");
 				if (PasswordUtil.needsUpgrade(storedPassword))
 					updateStoredPassword(d.getId(), PasswordUtil.hash(password));
-				d.setSpecialist(rs.getString("specialist"));
+				d.setSpecializationId(rs.getInt("specialization_id"));
+				d.setSpecializationName(rs.getString("specialization_name"));
 			}
 
 		} catch (Exception e) {
@@ -143,7 +147,8 @@ public class DoctorDAO {
 
 		try {
 
-			String sql = "select * from doctor where id=?";
+			String sql = "select d.*, s.name as specialization_name from doctor d "
+					+ "join specialization s on s.id=d.specialization_id where d.id=?";
 
 			PreparedStatement ps = conn.prepareStatement(sql);
 
@@ -159,7 +164,8 @@ public class DoctorDAO {
 				d.setFullName(rs.getString("full_name"));
 				d.setEmail(rs.getString("email"));
 				d.setPassword(rs.getString("password"));
-				d.setSpecialist(rs.getString("specialist"));
+				d.setSpecializationId(rs.getInt("specialization_id"));
+				d.setSpecializationName(rs.getString("specialization_name"));
 			}
 
 		} catch (Exception e) {
@@ -198,14 +204,14 @@ public class DoctorDAO {
 
 		try {
 
-			String sql = "update doctor set full_name=?,email=?,password=?,specialist=? where id=?";
+			String sql = "update doctor set full_name=?,email=?,password=?,specialization_id=? where id=?";
 
 			PreparedStatement ps = conn.prepareStatement(sql);
 
 			ps.setString(1, d.getFullName());
 			ps.setString(2, d.getEmail());
 			ps.setString(3, d.getPassword());
-			ps.setString(4, d.getSpecialist());
+			ps.setInt(4, d.getSpecializationId());
 			ps.setInt(5, d.getId());
 
 			int i = ps.executeUpdate();

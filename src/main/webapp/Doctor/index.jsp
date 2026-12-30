@@ -24,7 +24,7 @@ if (d == null) { response.sendRedirect("../doctor_login.jsp"); return; }
 		<div class="page-heading">
 			<span class="auth-kicker">Doctor workspace</span>
 			<h1 class="mt-2 mb-1">Welcome, Dr. <%=com.util.HtmlUtil.escape(d.getFullName())%></h1>
-			<p class="mb-0">Specialty: <strong><%=com.util.HtmlUtil.escape(d.getSpecialist())%></strong></p>
+			<p class="mb-0">Specialization: <strong><%=com.util.HtmlUtil.escape(d.getSpecializationName())%></strong></p>
 		</div>
 		<div class="dashboard-grid">
 			<a href="patient.jsp" class="text-decoration-none text-reset"><div class="card dashboard-card text-center"><div class="card-body">
@@ -37,7 +37,7 @@ if (d == null) { response.sendRedirect("../doctor_login.jsp"); return; }
 			</div></div>
 			<div class="card dashboard-card text-center"><div class="card-body">
 				<div class="dashboard-icon"><i class="fa-solid fa-stethoscope fa-xl"></i></div>
-				<h2 class="h5 mt-3">Specialty</h2><p class="text-muted mb-0"><%=com.util.HtmlUtil.escape(d.getSpecialist())%></p>
+				<h2 class="h5 mt-3">Specialization</h2><p class="text-muted mb-0"><%=com.util.HtmlUtil.escape(d.getSpecializationName())%></p>
 			</div></div>
 		</div>
 	</main>

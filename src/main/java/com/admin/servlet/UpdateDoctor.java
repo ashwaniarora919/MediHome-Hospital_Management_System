@@ -3,6 +3,7 @@ package com.admin.servlet;
 import java.io.IOException;
 
 import com.dao.DoctorDAO;
+import com.dao.SpecializationDAO;
 import com.db.DBConnect;
 import com.entity.Doctor;
 import com.util.PasswordUtil;
@@ -29,18 +30,31 @@ public class UpdateDoctor extends HttpServlet {
 
 			String password = req.getParameter("password");
 
-			String specialist = req.getParameter("specialist");
+			int specializationId;
+			try {
+				specializationId = Integer.parseInt(req.getParameter("specializationId"));
+			} catch (NumberFormatException e) {
+				req.getSession().setAttribute("errorMsg", "Please select a valid specialization.");
+				resp.sendRedirect("Admin/edit_doctor.jsp?id=" + id);
+				return;
+			}
 
 			Doctor d = new Doctor();
-			DoctorDAO dao = new DoctorDAO(DBConnect.getConn());
+			var conn = DBConnect.getConn();
+			DoctorDAO dao = new DoctorDAO(conn);
 			Doctor existing = dao.getDoctorById(id);
 			if (existing == null) { resp.sendError(404); return; }
+			if (!new SpecializationDAO(conn).isActive(specializationId)) {
+				req.getSession().setAttribute("errorMsg", "Please select an active specialization.");
+				resp.sendRedirect("Admin/edit_doctor.jsp?id=" + id);
+				return;
+			}
 
 			d.setId(id);
 			d.setFullName(fullName);
 			d.setEmail(email);
 			d.setPassword(password == null || password.isBlank() ? existing.getPassword() : PasswordUtil.hash(password));
-			d.setSpecialist(specialist);
+			d.setSpecializationId(specializationId);
 
 			if (!dao.updateDoctor(d)) { req.getSession().setAttribute("errorMsg", "Could not update doctor. Check that the email is unique."); }
 

@@ -8,6 +8,9 @@ if(session.getAttribute("adminObj")==null){
 <%@page import="com.entity.Doctor"%>
 <%@page import="com.dao.DoctorDAO"%>
 <%@page import="com.db.DBConnect"%>
+<%@page import="java.util.List"%>
+<%@page import="com.entity.Specialization"%>
+<%@page import="com.dao.SpecializationDAO"%>
 
 <%
 int id = Integer.parseInt(request.getParameter("id"));
@@ -44,6 +47,15 @@ if (d == null) { response.sendError(404); return; }
 
 						<div class="text-center mb-4"><span class="auth-kicker">Administration</span><h1 class="h3 mt-2 mb-0">Edit doctor profile</h1><p class="text-muted mt-2 mb-0">Update the provider’s account details.</p></div>
 
+						<%
+						String errorMsg = (String) session.getAttribute("errorMsg");
+						if (errorMsg != null) {
+						%>
+						<div class="alert alert-danger" role="alert"><%=com.util.HtmlUtil.escape(errorMsg)%></div>
+						<%
+							session.removeAttribute("errorMsg");
+						}
+						%>
 						<form action="../updateDoctor" method="post">
 
 							<input type="hidden" name="id" value="<%=d.getId()%>">
@@ -70,10 +82,16 @@ if (d == null) { response.sendError(404); return; }
 							</div>
 
 							<div class="mb-3">
-
-								<label>Specialist</label> <input type="text" name="specialist"
-								value="<%=com.util.HtmlUtil.escape(d.getSpecialist())%>" class="form-control" required>
-
+								<label class="form-label" for="specializationId">Specialization</label>
+								<select id="specializationId" name="specializationId" class="form-select" required>
+									<option value="">-- Select specialization --</option>
+									<%
+									List<Specialization> specializations = new SpecializationDAO(DBConnect.getConn()).getActiveSpecializations();
+									for (Specialization specialization : specializations) {
+									%>
+									<option value="<%=specialization.getId()%>" <%=specialization.getId() == d.getSpecializationId() ? "selected" : ""%>><%=com.util.HtmlUtil.escape(specialization.getName())%></option>
+									<% } %>
+								</select>
 							</div>
 
 							<button type="submit" class="btn btn-success w-100">Update Doctor</button>

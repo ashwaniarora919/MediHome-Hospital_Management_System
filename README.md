@@ -15,6 +15,7 @@ After installing Java, open a new terminal and confirm `java -version` and `java
 
 1. Start the MySQL server.
 2. In MySQL Workbench or the MySQL command line, run [`database/schema.sql`](database/schema.sql).
+   For an existing database created with the earlier schema, run [`database/migrate_specialization.sql`](database/migrate_specialization.sql) once before deploying this version. It preserves each doctor's current specialization and converts the column to a foreign key.
 3. `DBConnect.java` is configured for the TiDB Cloud `medihome` database. Set `DB_PASSWORD` in the environment used to start Tomcat. The password is intentionally not stored in source control.
 
 ## Build and run on Windows

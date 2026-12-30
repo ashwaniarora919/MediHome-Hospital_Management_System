@@ -40,7 +40,7 @@ if(session.getAttribute("adminObj")==null){
 							<th>ID</th>
 							<th>Full Name</th>
 							<th>Email</th>
-							<th>Specialist</th>
+							<th>Specialization</th>
 							<th>Action</th>
 						</tr>
 
@@ -64,7 +64,7 @@ if(session.getAttribute("adminObj")==null){
 
 							<td><%=com.util.HtmlUtil.escape(d.getEmail())%></td>
 
-							<td><%=com.util.HtmlUtil.escape(d.getSpecialist())%></td>
+							<td><%=com.util.HtmlUtil.escape(d.getSpecializationName())%></td>
 
 							<td>
 								<div class="d-flex flex-wrap gap-2">

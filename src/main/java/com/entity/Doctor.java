@@ -6,16 +6,17 @@ public class Doctor {
 	private String fullName;
 	private String email;
 	private String password;
-	private String specialist;
+	private int specializationId;
+	private String specializationName;
 
 	public Doctor() {
 	}
 
-	public Doctor(String fullName, String email, String password, String specialist) {
+	public Doctor(String fullName, String email, String password, int specializationId) {
 		this.fullName = fullName;
 		this.email = email;
 		this.password = password;
-		this.specialist = specialist;
+		this.specializationId = specializationId;
 	}
 
 	public int getId() {
@@ -50,12 +51,20 @@ public class Doctor {
 		this.password = password;
 	}
 
-	public String getSpecialist() {
-		return specialist;
+	public int getSpecializationId() {
+		return specializationId;
 	}
 
-	public void setSpecialist(String specialist) {
-		this.specialist = specialist;
+	public void setSpecializationId(int specializationId) {
+		this.specializationId = specializationId;
+	}
+
+	public String getSpecializationName() {
+		return specializationName;
+	}
+
+	public void setSpecializationName(String specializationName) {
+		this.specializationName = specializationName;
 	}
 
 }

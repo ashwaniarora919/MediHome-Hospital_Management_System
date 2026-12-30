@@ -162,7 +162,7 @@ if (user == null) {
 										%>
 
 						<option value="<%=d.getId()%>">
-							<%=com.util.HtmlUtil.escape(d.getFullName())%> (<%=com.util.HtmlUtil.escape(d.getSpecialist())%>)
+							<%=com.util.HtmlUtil.escape(d.getFullName())%> (<%=com.util.HtmlUtil.escape(d.getSpecializationName())%>)
 										</option>
 
 										<%

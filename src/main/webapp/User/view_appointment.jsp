@@ -47,7 +47,7 @@ if(user==null){
 <tr>
 
 <th>Doctor Name</th>
-<th>Specialist</th>
+<th>Specialization</th>
 <th>Date</th>
 <th>Disease</th>
 <th>Status</th>
@@ -80,7 +80,7 @@ ddao.getDoctorById(ap.getDoctorId());
 
 <td><%=d == null ? "Doctor unavailable" : com.util.HtmlUtil.escape(d.getFullName())%></td>
 
-<td><%=d == null ? "" : com.util.HtmlUtil.escape(d.getSpecialist())%></td>
+<td><%=d == null ? "" : com.util.HtmlUtil.escape(d.getSpecializationName())%></td>
 
 <td><%=com.util.HtmlUtil.escape(ap.getAppointmentDate())%></td>
 

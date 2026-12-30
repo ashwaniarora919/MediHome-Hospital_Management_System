@@ -3,6 +3,7 @@ package com.admin.servlet;
 import java.io.IOException;
 
 import com.dao.DoctorDAO;
+import com.dao.SpecializationDAO;
 import com.db.DBConnect;
 import com.entity.Doctor;
 import com.util.PasswordUtil;
@@ -29,13 +30,26 @@ public class AddDoctor extends HttpServlet {
 
 			String password = req.getParameter("password");
 
-			String specialist = req.getParameter("specialist");
+			int specializationId;
+			try {
+				specializationId = Integer.parseInt(req.getParameter("specializationId"));
+			} catch (NumberFormatException e) {
+				req.getSession().setAttribute("errorMsg", "Please select a valid specialization.");
+				resp.sendRedirect("Admin/add_doctor.jsp");
+				return;
+			}
 
-			Doctor d = new Doctor(fullName, email, PasswordUtil.hash(password), specialist);
+			Doctor d = new Doctor(fullName, email, PasswordUtil.hash(password), specializationId);
 
-			DoctorDAO dao = new DoctorDAO(DBConnect.getConn());
+			var conn = DBConnect.getConn();
+			DoctorDAO dao = new DoctorDAO(conn);
 
 			HttpSession session = req.getSession();
+			if (!new SpecializationDAO(conn).isActive(specializationId)) {
+				session.setAttribute("errorMsg", "Please select an active specialization.");
+				resp.sendRedirect("Admin/add_doctor.jsp");
+				return;
+			}
 
 			if(dao.checkDoctorEmail(email)) {
 

@@ -12,13 +12,33 @@ CREATE TABLE IF NOT EXISTS `user` (
   PRIMARY KEY (id)
 );
 
+CREATE TABLE IF NOT EXISTS specialization (
+  id INT NOT NULL AUTO_INCREMENT,
+  name VARCHAR(100) NOT NULL UNIQUE,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  PRIMARY KEY (id)
+);
+
+INSERT IGNORE INTO specialization (name) VALUES
+  ('Cardiology'),
+  ('Dermatology'),
+  ('General Medicine'),
+  ('Neurology'),
+  ('Obstetrics and Gynecology'),
+  ('Ophthalmology'),
+  ('Orthopedics'),
+  ('Pediatrics'),
+  ('Psychiatry'),
+  ('Urology');
+
 CREATE TABLE IF NOT EXISTS doctor (
   id INT NOT NULL AUTO_INCREMENT,
   full_name VARCHAR(100) NOT NULL,
   email VARCHAR(255) NOT NULL UNIQUE,
   password VARCHAR(255) NOT NULL,
-  specialist VARCHAR(100) NOT NULL,
-  PRIMARY KEY (id)
+  specialization_id INT NOT NULL,
+  PRIMARY KEY (id),
+  CONSTRAINT fk_doctor_specialization FOREIGN KEY (specialization_id) REFERENCES specialization (id)
 );
 
 CREATE TABLE IF NOT EXISTS admin (

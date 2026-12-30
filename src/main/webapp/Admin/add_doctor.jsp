@@ -7,6 +7,10 @@ if(session.getAttribute("adminObj")==null){
 
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
+<%@page import="java.util.List"%>
+<%@page import="com.entity.Specialization"%>
+<%@page import="com.dao.SpecializationDAO"%>
+<%@page import="com.db.DBConnect"%>
 
 <!DOCTYPE html>
 <html>
@@ -34,6 +38,7 @@ if(session.getAttribute("adminObj")==null){
 
 				<%
 				String succMsg = (String) session.getAttribute("succMsg");
+				String errorMsg = (String) session.getAttribute("errorMsg");
 
 				if (succMsg != null) {
 				%>
@@ -44,6 +49,12 @@ if(session.getAttribute("adminObj")==null){
 
 				<%
 				session.removeAttribute("succMsg");
+				}
+				if (errorMsg != null) {
+				%>
+				<div class="alert alert-danger text-center" role="alert"><%=com.util.HtmlUtil.escape(errorMsg)%></div>
+				<%
+				session.removeAttribute("errorMsg");
 				}
 				%>
 
@@ -65,8 +76,16 @@ if(session.getAttribute("adminObj")==null){
 					</div>
 
 					<div class="mb-3">
-						<label class="form-label">Specialist</label> <input type="text" name="specialist"
-							required class="form-control">
+						<label class="form-label" for="specializationId">Specialization</label>
+						<select id="specializationId" name="specializationId" required class="form-select">
+							<option value="">-- Select specialization --</option>
+							<%
+							List<Specialization> specializations = new SpecializationDAO(DBConnect.getConn()).getActiveSpecializations();
+							for (Specialization specialization : specializations) {
+							%>
+							<option value="<%=specialization.getId()%>"><%=com.util.HtmlUtil.escape(specialization.getName())%></option>
+							<% } %>
+						</select>
 					</div>
 
 					<button type="submit" class="btn btn-success w-100">Add Doctor</button>
