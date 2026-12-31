@@ -1,6 +1,6 @@
 <%@page import="com.entity.Doctor"%>
 <%
-Doctor d = (Doctor) session.getAttribute("docObj");
+Doctor navbarDoctor = (Doctor) session.getAttribute("docObj");
 %>
 <nav class="navbar navbar-expand-lg navbar-dark bg-success">
 	<div class="container">
@@ -12,7 +12,7 @@ Doctor d = (Doctor) session.getAttribute("docObj");
 				<li class="nav-item ms-lg-2"><button type="button" class="btn btn-outline-light btn-sm theme-toggle" aria-pressed="false" aria-label="Switch to dark mode"><i class="fa-solid fa-moon" aria-hidden="true"></i> <span class="theme-toggle-label">Dark mode</span></button></li>
 			</ul>
 			<div class="dropdown ms-lg-3">
-				<button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"><%=com.util.HtmlUtil.escape(d.getFullName())%></button>
+				<button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"><%=com.util.HtmlUtil.escape(navbarDoctor.getFullName())%></button>
 				<ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="<%=request.getContextPath()%>/doctorLogout">Log out</a></li></ul>
 			</div>
 		</div>
