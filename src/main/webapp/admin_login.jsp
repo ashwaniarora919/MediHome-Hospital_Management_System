@@ -21,6 +21,21 @@
 				</div>
 
 				<%
+				String successMsg = (String) session.getAttribute("adminSuccMsg");
+
+				if (successMsg != null) {
+				%>
+
+				<div class="alert alert-success text-center" role="alert">
+					<%=successMsg%>
+				</div>
+
+				<%
+				session.removeAttribute("adminSuccMsg");
+				}
+				%>
+
+				<%
 				String errorMsg = (String) session.getAttribute("errorMsg");
 
 				if (errorMsg != null) {
