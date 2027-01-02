@@ -30,6 +30,7 @@ public class DoctorLogin extends HttpServlet {
 		if (d != null) {
 
 			session.setAttribute("docObj", d);
+			session.setAttribute("succMsg", "Doctor Login Successfully");
 
 			resp.sendRedirect("Doctor/index.jsp");
 

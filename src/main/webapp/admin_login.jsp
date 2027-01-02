@@ -20,36 +20,6 @@
 					<p class="text-muted mt-2 mb-0">Manage doctors, patients and appointments.</p>
 				</div>
 
-				<%
-				String successMsg = (String) session.getAttribute("adminSuccMsg");
-
-				if (successMsg != null) {
-				%>
-
-				<div class="alert alert-success text-center" role="alert">
-					<%=successMsg%>
-				</div>
-
-				<%
-				session.removeAttribute("adminSuccMsg");
-				}
-				%>
-
-				<%
-				String errorMsg = (String) session.getAttribute("errorMsg");
-
-				if (errorMsg != null) {
-				%>
-
-				<div class="alert alert-danger text-center" role="alert">
-					<%=errorMsg%>
-				</div>
-
-				<%
-				session.removeAttribute("errorMsg");
-				}
-				%>
-
 				<form action="adminLogin" method="post">
 					<div class="mb-3">
 						<label class="form-label" for="adminEmail">Email Address</label>

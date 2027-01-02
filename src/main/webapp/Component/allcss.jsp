@@ -26,5 +26,37 @@
 		}
 	})();
 </script>
-<link rel="stylesheet" href="<%=request.getContextPath()%>/css/app.css?v=5">
+<link rel="stylesheet" href="<%=request.getContextPath()%>/css/app.css?v=6">
 <script src="<%=request.getContextPath()%>/js/theme.js" defer></script>
+<%
+	StringBuilder mhToastsJson = new StringBuilder("[");
+	boolean mhHasToast = false;
+	if (session != null) {
+		String[][] mhToastKeys = {
+			{ "adminSuccMsg", "success" },
+			{ "succMsg", "success" },
+			{ "errorMsg", "danger" }
+		};
+		for (String[] mhEntry : mhToastKeys) {
+			Object mhRaw = session.getAttribute(mhEntry[0]);
+			if (mhRaw != null) {
+				String mhMsg = mhRaw.toString()
+					.replace("\\", "\\\\")
+					.replace("\"", "\\\"")
+					.replace("\r", "")
+					.replace("\n", " ")
+					.replace("<", "\\u003c")
+					.replace(">", "\\u003e");
+				if (mhHasToast) mhToastsJson.append(",");
+				mhToastsJson.append("{\"type\":\"").append(mhEntry[1]).append("\",\"message\":\"").append(mhMsg).append("\"}");
+				mhHasToast = true;
+				session.removeAttribute(mhEntry[0]);
+			}
+		}
+	}
+	mhToastsJson.append("]");
+%>
+<script>
+	window.__mediHomeToasts = <%=mhToastsJson.toString()%>;
+</script>
+<script src="<%=request.getContextPath()%>/js/toast.js" defer></script>

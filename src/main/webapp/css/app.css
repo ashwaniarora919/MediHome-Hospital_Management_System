@@ -498,6 +498,57 @@ html[data-theme="dark"] .alert-warning {
 	border-radius: 12px;
 }
 
+.mh-toast-container {
+	z-index: 1090;
+}
+
+.mh-toast {
+	min-width: 280px;
+	max-width: 380px;
+	border: 1px solid var(--mh-line);
+	border-left: 4px solid var(--mh-green);
+	border-radius: 14px;
+	background: var(--mh-card);
+	color: var(--mh-ink);
+	box-shadow: var(--mh-shadow);
+}
+
+.mh-toast--success {
+	border-left-color: #198754;
+}
+
+.mh-toast--success .mh-toast-icon {
+	color: #198754;
+	font-size: 1.1rem;
+}
+
+.mh-toast--danger {
+	border-left-color: #dc3545;
+}
+
+.mh-toast--danger .mh-toast-icon {
+	color: #dc3545;
+	font-size: 1.1rem;
+}
+
+html[data-theme="dark"] .mh-toast {
+	background: var(--mh-card);
+	color: var(--mh-ink);
+	border-color: var(--mh-line);
+}
+
+html[data-theme="dark"] .mh-toast .btn-close {
+	filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+html[data-theme="dark"] .mh-toast--success .mh-toast-icon {
+	color: #5cd69a;
+}
+
+html[data-theme="dark"] .mh-toast--danger .mh-toast-icon {
+	color: #f28b94;
+}
+
 footer,
 .site-footer {
 	background: var(--mh-green-dark) !important;

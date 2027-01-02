@@ -29,6 +29,7 @@ public class AdminLogin extends HttpServlet {
 				session.invalidate();
 				session = req.getSession(true);
 				session.setAttribute("adminObj", Boolean.TRUE);
+				session.setAttribute("succMsg", "Admin Login Successfully");
 				resp.sendRedirect("Admin/index.jsp");
 			} else {
 

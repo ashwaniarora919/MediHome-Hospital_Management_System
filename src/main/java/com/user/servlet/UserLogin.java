@@ -31,6 +31,7 @@ public class UserLogin extends HttpServlet {
 		if (u != null) {
 
 			session.setAttribute("userObj", u);
+			session.setAttribute("succMsg", "Patient Login Successfully");
 
 			resp.sendRedirect("User/index.jsp");
 

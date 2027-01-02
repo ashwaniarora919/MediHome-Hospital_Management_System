@@ -22,21 +22,6 @@
 					<p class="text-muted mt-2 mb-0">Access your patient appointment list.</p>
 				</div>
 
-				<%
-				String errorMsg = (String) session.getAttribute("errorMsg");
-
-				if (errorMsg != null) {
-				%>
-
-				<div class="alert alert-danger text-center" role="alert">
-					<%=errorMsg%>
-				</div>
-
-				<%
-				session.removeAttribute("errorMsg");
-				}
-				%>
-
 				<form action="doctorLogin" method="post">
 					<div class="mb-3">
 						<label class="form-label" for="doctorEmail">Email Address</label>
